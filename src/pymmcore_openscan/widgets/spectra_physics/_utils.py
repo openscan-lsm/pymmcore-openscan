@@ -247,6 +247,12 @@ class _PollingWorker(QObject):
 
     def _poll(self) -> None:
         for device, prop in self._props:
-            if self._mmcore.hasProperty(device, prop):
-                value = str(self._mmcore.getProperty(device, prop))
-                self.updated.emit(device, prop, value)
+            value = None
+            try:
+                if self._mmcore.hasProperty(device, prop):
+                    value = str(self._mmcore.getProperty(device, prop))
+            except Exception:  # E.g. device unloaded
+                self.stop()
+            else:
+                if value is not None:
+                    self.updated.emit(device, prop, value)
