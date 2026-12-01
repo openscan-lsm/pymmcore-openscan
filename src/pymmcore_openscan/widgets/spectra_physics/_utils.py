@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 _DEVICE_NAME = "Spectra-Physics Laser"
 _MAIN_SHUTTER_DEVICE = "Spectra-Physics Main Shutter"
 _SHUTTER_1040_DEVICE = "Spectra-Physics Insight 1040nm Shutter"
-_POLL_INTERVAL_MS = 500
+_POLL_INTERVAL_MS = 5000
 
 
 class SafetyButton(QToolButton):
